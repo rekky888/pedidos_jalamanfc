@@ -302,7 +302,7 @@ function ProductCard({ product, price, onBuy, images, buyLabel, badge, toggleLab
             onClick={() => setImgIdx((i) => (i + 1) % images.length)}
             className="absolute right-4 bottom-4 rounded-full border border-white/20 bg-ink/70 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur transition-all hover:border-accent hover:text-accent"
           >
-            ↻ {imgIdx === 0 ? toggleLabels[0] : toggleLabels[1]}
+            ↻ {toggleLabels[imgIdx]}
           </button>
         )}
       </div>
@@ -351,9 +351,9 @@ function Shop({ t, onOrder }) {
             product={t.shop.shirt}
             price={PRICES.shirt}
             onBuy={() => onOrder('shirt')}
-            images={['/img/camiseta-frente.jpg', '/img/camiseta-espalda.jpg']}
+            images={['/img/camiseta-frente.jpg', '/img/camiseta-espalda.jpg', '/img/camiseta-portero.webp']}
             buyLabel={t.shop.buy}
-            toggleLabels={[t.shop.viewBack, t.shop.viewFront]}
+            toggleLabels={[t.shop.viewBack, t.shop.viewGk, t.shop.viewFront]}
           />
           <ProductCard
             product={t.shop.kit}
