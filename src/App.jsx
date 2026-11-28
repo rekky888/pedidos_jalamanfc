@@ -267,27 +267,18 @@ function Marquee({ items }) {
 }
 
 /* ---------- Tarjeta de producto ---------- */
-function ProductCard({ product, price, onBuy, images, buyLabel, badge, badgeTone = 'accent', toggleLabels }) {
+function ProductCard({ product, price, onBuy, images, buyLabel, badge, toggleLabels }) {
   const [imgIdx, setImgIdx] = useState(0)
   const hasToggle = images.length > 1
-  const isGreen = badgeTone === 'green'
 
   return (
     <article
       className={`group relative flex flex-col overflow-hidden rounded-3xl border bg-ink-2 transition-all duration-500 hover:-translate-y-1 ${
-        badge
-          ? isGreen
-            ? 'border-lime-400/50 shadow-[0_0_50px_-22px_rgba(163,230,53,0.45)]'
-            : 'border-accent/60 shadow-[0_0_60px_-20px_rgba(255,79,163,0.6)]'
-          : 'border-white/10 hover:border-white/25'
+        badge ? 'border-accent/60 shadow-[0_0_60px_-20px_rgba(255,79,163,0.6)]' : 'border-white/10 hover:border-white/25'
       }`}
     >
       {badge && (
-        <span
-          className={`absolute top-4 left-4 z-10 rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-ink ${
-            isGreen ? 'bg-lime-400' : 'bg-accent'
-          }`}
-        >
+        <span className="absolute top-4 left-4 z-10 rounded-full bg-accent px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-ink">
           {badge}
         </span>
       )}
@@ -355,7 +346,7 @@ function Shop({ t, onOrder }) {
           <p className="mt-4 text-white/60">{t.shop.text}</p>
         </div>
 
-        <div className="mx-auto mt-12 grid max-w-6xl gap-6 md:grid-cols-3 md:gap-7">
+        <div className="mx-auto mt-12 grid max-w-4xl gap-6 md:grid-cols-2 md:gap-8">
           <ProductCard
             product={t.shop.shirt}
             price={PRICES.shirt}
@@ -368,18 +359,10 @@ function Shop({ t, onOrder }) {
             product={t.shop.kit}
             price={PRICES.kit}
             onBuy={() => onOrder('kit')}
-            images={['/img/equipacion.jpg']}
+            images={['/img/equipacion.jpg', '/img/portero.png']}
             buyLabel={t.shop.buy}
             badge={t.shop.popular}
-          />
-          <ProductCard
-            product={t.shop.gkShirt}
-            price={PRICES.gkShirt}
-            onBuy={() => onOrder('gkShirt')}
-            images={['/img/portero.png']}
-            buyLabel={t.shop.buy}
-            badge={t.shop.gkBadge}
-            badgeTone="green"
+            toggleLabels={[t.shop.viewGk, t.shop.viewPink]}
           />
         </div>
       </div>

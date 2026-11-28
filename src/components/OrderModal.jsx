@@ -68,6 +68,7 @@ export default function OrderModal({ initialProduct = 'kit', lang, onClose, onSu
     name: '',
     phone: '',
     product: initialProduct,
+    color: 'pink',
     shirtSize: '',
     shortsSize: '',
     number: '',
@@ -110,12 +111,14 @@ export default function OrderModal({ initialProduct = 'kit', lang, onClose, onSu
       return
     }
 
+    const colorLabel = form.color === 'green' ? 'Verde (Portero)' : 'Rosa'
     const payload = {
       fecha: new Date().toISOString(),
       nombre: form.name.trim(),
       telefono: form.phone.trim(),
-      producto: translations.es.shop[form.product].name, // siempre en castellano para la hoja
+      producto: `${translations.es.shop[form.product].name} · ${colorLabel}`, // siempre en castellano para la hoja
       productoId: form.product,
+      color: colorLabel,
       precio: price,
       talla: form.shirtSize,
       tallaCamiseta: form.shirtSize,
@@ -193,18 +196,14 @@ export default function OrderModal({ initialProduct = 'kit', lang, onClose, onSu
               {/* Producto */}
             <div>
               <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-white/70">{o.product}</p>
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3" role="radiogroup" aria-label={o.product}>
-                {['shirt', 'kit', 'gkShirt'].map((p) => {
+              <div className="grid grid-cols-2 gap-3" role="radiogroup" aria-label={o.product}>
+                {['shirt', 'kit'].map((p) => {
                   const active = form.product === p
-                  const isGk = p === 'gkShirt'
-                  const borderActive = isGk ? 'border-lime-400 bg-lime-400/10' : 'border-accent bg-accent/10'
-                  const dotActive = isGk ? 'border-lime-400 bg-lime-400' : 'border-accent bg-accent'
-                  const priceActive = isGk ? 'text-lime-400' : 'text-accent'
                   return (
                     <label
                       key={p}
-                      className={`relative cursor-pointer rounded-2xl border-2 p-3.5 transition-all duration-300 last:col-span-2 sm:last:col-span-1 ${
-                        active ? borderActive : 'border-white/10 bg-ink hover:border-white/30'
+                      className={`relative cursor-pointer rounded-2xl border-2 p-4 transition-all duration-300 ${
+                        active ? 'border-accent bg-accent/10' : 'border-white/10 bg-ink hover:border-white/30'
                       }`}
                     >
                       <input
@@ -217,16 +216,48 @@ export default function OrderModal({ initialProduct = 'kit', lang, onClose, onSu
                       />
                       <span
                         className={`absolute top-3 right-3 flex h-5 w-5 items-center justify-center rounded-full border-2 transition-colors ${
-                          active ? dotActive : 'border-white/30'
+                          active ? 'border-accent bg-accent' : 'border-white/30'
                         }`}
                       >
                         {active && <span className="h-2 w-2 rounded-full bg-ink" />}
                       </span>
                       <span className="block pr-6 text-sm font-bold leading-tight">{t.shop[p].name}</span>
                       <span className="mt-1 block text-[11px] text-white/45">{t.shop[p].sub}</span>
-                      <span className={`mt-2.5 block font-display text-3xl leading-none ${active ? priceActive : 'text-white'}`}>
+                      <span className={`mt-3 block font-display text-3xl leading-none ${active ? 'text-accent' : 'text-white'}`}>
                         {PRICES[p]}€
                       </span>
+                    </label>
+                  )
+                })}
+              </div>
+            </div>
+
+            {/* Color */}
+            <div>
+              <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-white/70">{o.color}</p>
+              <div className="grid grid-cols-2 gap-3" role="radiogroup" aria-label={o.color}>
+                {[
+                  { id: 'pink', label: o.colorPink, swatch: 'bg-accent', activeCls: 'border-accent bg-accent/10 text-white' },
+                  { id: 'green', label: o.colorGreen, swatch: 'bg-lime-400', activeCls: 'border-lime-400 bg-lime-400/10 text-white' },
+                ].map((c) => {
+                  const active = form.color === c.id
+                  return (
+                    <label
+                      key={c.id}
+                      className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 px-3.5 py-3 text-sm font-bold transition-all duration-200 ${
+                        active ? c.activeCls : 'border-white/10 bg-ink text-white/70 hover:border-white/30'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="color"
+                        value={c.id}
+                        checked={active}
+                        onChange={() => set('color')(c.id)}
+                        className="sr-only"
+                      />
+                      <span className={`h-4 w-4 shrink-0 rounded-full ${c.swatch} ring-2 ring-white/20`} aria-hidden="true" />
+                      <span className="leading-tight">{c.label}</span>
                     </label>
                   )
                 })}

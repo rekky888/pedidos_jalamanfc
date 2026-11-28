@@ -20,7 +20,6 @@ export const LINKS = {
 export const PRICES = {
   shirt: 25,
   kit: 35,
-  gkShirt: 25,
 }
 
 // Tallas disponibles en el formulario
