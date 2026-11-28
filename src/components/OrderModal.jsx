@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { translations } from '../i18n'
-import { ADULT_SIZES, APPS_SCRIPT_URL, BIZUM_PHONE, KIDS_SIZES, PRICES } from '../config'
+import { ADULT_SIZES, APPS_SCRIPT_URL, KIDS_SIZES, PRICES } from '../config'
 import { findSize } from '../sizes'
+import BizumPhonePill from './BizumPhonePill'
 
 const fill = (str, vars) => str.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '')
 
@@ -192,14 +193,18 @@ export default function OrderModal({ initialProduct = 'kit', lang, onClose, onSu
               {/* Producto */}
             <div>
               <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-white/70">{o.product}</p>
-              <div className="grid grid-cols-2 gap-3" role="radiogroup" aria-label={o.product}>
-                {['shirt', 'kit'].map((p) => {
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3" role="radiogroup" aria-label={o.product}>
+                {['shirt', 'kit', 'gkShirt'].map((p) => {
                   const active = form.product === p
+                  const isGk = p === 'gkShirt'
+                  const borderActive = isGk ? 'border-lime-400 bg-lime-400/10' : 'border-accent bg-accent/10'
+                  const dotActive = isGk ? 'border-lime-400 bg-lime-400' : 'border-accent bg-accent'
+                  const priceActive = isGk ? 'text-lime-400' : 'text-accent'
                   return (
                     <label
                       key={p}
-                      className={`relative cursor-pointer rounded-2xl border-2 p-4 transition-all duration-300 ${
-                        active ? 'border-accent bg-accent/10' : 'border-white/10 bg-ink hover:border-white/30'
+                      className={`relative cursor-pointer rounded-2xl border-2 p-3.5 transition-all duration-300 last:col-span-2 sm:last:col-span-1 ${
+                        active ? borderActive : 'border-white/10 bg-ink hover:border-white/30'
                       }`}
                     >
                       <input
@@ -212,14 +217,14 @@ export default function OrderModal({ initialProduct = 'kit', lang, onClose, onSu
                       />
                       <span
                         className={`absolute top-3 right-3 flex h-5 w-5 items-center justify-center rounded-full border-2 transition-colors ${
-                          active ? 'border-accent bg-accent' : 'border-white/30'
+                          active ? dotActive : 'border-white/30'
                         }`}
                       >
                         {active && <span className="h-2 w-2 rounded-full bg-ink" />}
                       </span>
                       <span className="block pr-6 text-sm font-bold leading-tight">{t.shop[p].name}</span>
                       <span className="mt-1 block text-[11px] text-white/45">{t.shop[p].sub}</span>
-                      <span className={`mt-3 block font-display text-3xl leading-none ${active ? 'text-accent' : 'text-white'}`}>
+                      <span className={`mt-2.5 block font-display text-3xl leading-none ${active ? priceActive : 'text-white'}`}>
                         {PRICES[p]}€
                       </span>
                     </label>
@@ -292,14 +297,12 @@ export default function OrderModal({ initialProduct = 'kit', lang, onClose, onSu
             </div>
 
             {/* Bizum */}
-            <div className="rounded-2xl border border-accent/40 bg-accent/10 p-4">
-              <div className="flex items-start gap-3">
-                <span className="shrink-0 rounded-md bg-[#05C3C9] px-2 py-1 text-xs font-extrabold text-white">bizum</span>
-                <p className="text-sm leading-snug text-white/85">
-                  {fill(o.bizumInfo, { price, phone: BIZUM_PHONE })}
-                </p>
-              </div>
-              <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 bg-ink/60 p-3 transition-colors hover:border-accent/60">
+            <div className="rounded-2xl border border-[#05C3C9]/40 bg-[#05C3C9]/10 p-4">
+              <p className="text-sm font-semibold leading-snug text-white/90">
+                {fill(o.bizumInfo, { price })}
+              </p>
+              <BizumPhonePill copyLabel={o.copy} copiedLabel={o.copied} className="mt-3" />
+              <label className="mt-3 flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 bg-ink/60 p-3 transition-colors hover:border-accent/60">
                 <input
                   type="checkbox"
                   required

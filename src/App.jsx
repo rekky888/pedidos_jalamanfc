@@ -4,6 +4,7 @@ import { BIZUM_PHONE, LINKS, ORDER_DEADLINE, PRICES } from './config'
 import { SIZE_DATA } from './sizes'
 import OrderModal from './components/OrderModal'
 import SuccessOverlay from './components/SuccessOverlay'
+import BizumPhonePill from './components/BizumPhonePill'
 
 const YEAR = new Date().getFullYear()
 const DEADLINE_MS = new Date(ORDER_DEADLINE).getTime()
@@ -266,18 +267,27 @@ function Marquee({ items }) {
 }
 
 /* ---------- Tarjeta de producto ---------- */
-function ProductCard({ product, price, onBuy, images, buyLabel, badge, toggleLabels }) {
+function ProductCard({ product, price, onBuy, images, buyLabel, badge, badgeTone = 'accent', toggleLabels }) {
   const [imgIdx, setImgIdx] = useState(0)
   const hasToggle = images.length > 1
+  const isGreen = badgeTone === 'green'
 
   return (
     <article
       className={`group relative flex flex-col overflow-hidden rounded-3xl border bg-ink-2 transition-all duration-500 hover:-translate-y-1 ${
-        badge ? 'border-accent/60 shadow-[0_0_60px_-20px_rgba(255,79,163,0.6)]' : 'border-white/10 hover:border-white/25'
+        badge
+          ? isGreen
+            ? 'border-lime-400/50 shadow-[0_0_50px_-22px_rgba(163,230,53,0.45)]'
+            : 'border-accent/60 shadow-[0_0_60px_-20px_rgba(255,79,163,0.6)]'
+          : 'border-white/10 hover:border-white/25'
       }`}
     >
       {badge && (
-        <span className="absolute top-4 left-4 z-10 rounded-full bg-accent px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-ink">
+        <span
+          className={`absolute top-4 left-4 z-10 rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-ink ${
+            isGreen ? 'bg-lime-400' : 'bg-accent'
+          }`}
+        >
           {badge}
         </span>
       )}
@@ -345,7 +355,7 @@ function Shop({ t, onOrder }) {
           <p className="mt-4 text-white/60">{t.shop.text}</p>
         </div>
 
-        <div className="mx-auto mt-12 grid max-w-4xl gap-6 md:grid-cols-2 md:gap-8">
+        <div className="mx-auto mt-12 grid max-w-6xl gap-6 md:grid-cols-3 md:gap-7">
           <ProductCard
             product={t.shop.shirt}
             price={PRICES.shirt}
@@ -361,6 +371,15 @@ function Shop({ t, onOrder }) {
             images={['/img/equipacion.jpg']}
             buyLabel={t.shop.buy}
             badge={t.shop.popular}
+          />
+          <ProductCard
+            product={t.shop.gkShirt}
+            price={PRICES.gkShirt}
+            onBuy={() => onOrder('gkShirt')}
+            images={['/img/portero.png']}
+            buyLabel={t.shop.buy}
+            badge={t.shop.gkBadge}
+            badgeTone="green"
           />
         </div>
       </div>
@@ -398,13 +417,12 @@ function PaymentSection({ t }) {
               ))}
             </ol>
 
-            <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-accent/40 bg-accent/10 p-5 sm:flex-row sm:items-center sm:gap-5">
-              <span className="inline-flex w-fit items-center rounded-lg bg-[#05C3C9] px-3 py-1.5 text-sm font-extrabold tracking-tight text-white">
-                bizum
-              </span>
-              <p className="text-sm leading-relaxed text-white/80">
-                <strong className="text-accent">{t.info.noteTitle} ({BIZUM_PHONE}):</strong> {t.info.note}
-              </p>
+            <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-[#05C3C9]/40 bg-[#05C3C9]/10 p-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#05C3C9]">{t.info.noteTitle}</p>
+                <p className="mt-1 text-sm leading-relaxed text-white/85">{t.info.note}</p>
+              </div>
+              <BizumPhonePill copyLabel={t.info.copy} copiedLabel={t.info.copied} className="shrink-0" />
             </div>
           </div>
         </div>
