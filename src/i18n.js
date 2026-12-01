@@ -15,7 +15,7 @@ export const translations = {
       sponsor: 'Patrocinador oficial',
     },
     countdown: {
-      label: 'Cierre de pedidos · 7 de diciembre',
+      label: 'Cierre de pedidos · 11 de diciembre',
       sub: 'Ese día enviamos el pedido conjunto a fábrica',
       days: 'Días',
       hours: 'Horas',
@@ -75,10 +75,10 @@ export const translations = {
     production: {
       eyebrow: 'Fabricación y entrega',
       title: 'Pedido conjunto a fábrica',
-      text: 'Los pedidos se agrupan y el 7 de diciembre se envían a fabricar todos juntos. Te avisaremos personalmente cuando estén listas para recoger.',
+      text: 'Los pedidos se agrupan y el 11 de diciembre se envían a fabricar todos juntos. Te avisaremos personalmente cuando estén listas para recoger.',
       items: [
-        { tag: 'Hasta el 7 Dic', title: 'Recogida de pedidos', desc: 'Reserva tu camiseta o equipación en la web.' },
-        { tag: '8 Dic', title: 'Envío a fábrica', desc: 'Mandamos todo el lote junto a producción.' },
+        { tag: 'Hasta el 11 Dic', title: 'Recogida de pedidos', desc: 'Reserva tu camiseta o equipación en la web.' },
+        { tag: '12 Dic', title: 'Envío a fábrica', desc: 'Mandamos todo el lote junto a producción.' },
         { tag: 'Entrega', title: 'Aviso de recogida', desc: 'Te escribimos por WhatsApp cuando lleguen.' },
       ],
     },
@@ -140,7 +140,7 @@ export const translations = {
       sponsor: 'Babesle ofiziala',
     },
     countdown: {
-      label: 'Eskaeren itxiera · Abenduak 7',
+      label: 'Eskaeren itxiera · Abenduak 11',
       sub: 'Egun horretan eskaera guztiak batera bidaliko ditugu fabrikara',
       days: 'Egun',
       hours: 'Ordu',
@@ -200,10 +200,10 @@ export const translations = {
     production: {
       eyebrow: 'Fabrikazioa eta entrega',
       title: 'Eskaera bateratua fabrikara',
-      text: 'Eskaerak elkartu eta abenduaren 7an denak batera bidaltzen dira fabrikatzera. Jasotzeko prest daudenean abisatuko dizugu.',
+      text: 'Eskaerak elkartu eta abenduaren 11n denak batera bidaltzen dira fabrikatzera. Jasotzeko prest daudenean abisatuko dizugu.',
       items: [
-        { tag: 'Abenduak 7 arte', title: 'Eskaeren bilketa', desc: 'Erreserbatu zure kamiseta edo ekipamendua webean.' },
-        { tag: 'Abenduak 8', title: 'Fabrikara bidalketa', desc: 'Eskaera guztiak batera bidaltzen ditugu ekoizpenera.' },
+        { tag: 'Abenduak 11 arte', title: 'Eskaeren bilketa', desc: 'Erreserbatu zure kamiseta edo ekipamendua webean.' },
+        { tag: 'Abenduak 12', title: 'Fabrikara bidalketa', desc: 'Eskaera guztiak batera bidaltzen ditugu ekoizpenera.' },
         { tag: 'Entrega', title: 'Jasotzeko abisua', desc: 'WhatsApp bidez idatziko dizugu iristen direnean.' },
       ],
     },

@@ -9,8 +9,8 @@ export const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxhPKbAI
 // Número de teléfono al que se envía el Bizum (se muestra en la web y en el formulario).
 export const BIZUM_PHONE = '602 45 83 22'
 
-// Fecha límite para hacer pedidos (7 de diciembre a las 23:59:59)
-export const ORDER_DEADLINE = '2026-12-07T23:59:59+01:00'
+// Fecha límite para hacer pedidos (11 de diciembre a las 23:59:59)
+export const ORDER_DEADLINE = '2026-12-11T23:59:59+01:00'
 
 export const LINKS = {
   instagram: 'https://www.instagram.com/jalamanfc', // Cambia por vuestro usuario
