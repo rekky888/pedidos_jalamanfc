@@ -14,7 +14,7 @@ export const ORDER_DEADLINE = '2026-12-11T23:59:59+01:00'
 
 export const LINKS = {
   instagram: 'https://www.instagram.com/jalamanfc', // Cambia por vuestro usuario
-  email: 'jalamanfc@gmail.com', // Cambia por vuestro correo
+  phone: '644 89 03 56', // Teléfono de contacto
 }
 
 export const PRICES = {
